@@ -494,7 +494,18 @@
 
 @media (max-width: 768px) {
   .sidebar { display: none; }
-  .main { padding: 20px 16px; }
+  .main { padding: 20px 16px 76px; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .topics-grid { grid-template-columns: repeat(3, 1fr); }
+  .page-header h1 { font-size: 20px; }
+  .section-card { padding: 18px 16px; }
+}
+
+@media (max-width: 480px) {
+  .topics-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-card { padding: 14px; gap: 10px; }
+  .stat-icon { width: 40px; height: 40px; font-size: 16px; }
+  .stat-value { font-size: 20px; }
+  .level-tabs { gap: 6px; }
+  .level-tab { padding: 6px 12px; font-size: 12px; }
 }

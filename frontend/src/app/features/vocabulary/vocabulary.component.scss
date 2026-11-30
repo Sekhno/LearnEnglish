@@ -282,6 +282,17 @@
   gap: 6px;
 }
 
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { padding: 20px 16px 76px; }
+  .word-grid { grid-template-columns: 1fr; }
+  .category-tabs { gap: 8px; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+  .cat-tab { flex-shrink: 0; padding: 8px 14px; }
+  .page-header h1 { font-size: 22px; }
+  .subcategory-section { padding: 16px; }
+}
+
 .example-row {
   display: flex;
   align-items: flex-start;
