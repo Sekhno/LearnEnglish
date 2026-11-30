@@ -148,6 +148,27 @@ export interface VerbEntry {
   altV3: string | null;
 }
 
+// Vocabulary Categories
+export interface VocabCategoryEntry {
+  id: number;
+  word: string;
+  ipa: string | null;
+  translation: string;
+  examples: string[];
+}
+
+export interface VocabSubcategory {
+  title: string;
+  entries: VocabCategoryEntry[];
+}
+
+export interface VocabCategory {
+  id: string;
+  title: string;
+  icon: string;
+  subcategories: VocabSubcategory[];
+}
+
 // AI Practice
 export interface AiMessage {
   role: 'user' | 'assistant';

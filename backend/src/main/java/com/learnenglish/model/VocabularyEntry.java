@@ -40,4 +40,13 @@ public class VocabularyEntry {
     @Enumerated(EnumType.STRING)
     @Column(name = "level_code", length = 2)
     private CefrLevel levelCode;
+
+    @Column(length = 50)
+    private String category;
+
+    @Column(length = 100)
+    private String subcategory;
+
+    @Column(name = "sort_order")
+    private Integer sortOrder;
 }
