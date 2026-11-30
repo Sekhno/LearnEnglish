@@ -35,16 +35,26 @@ public class DashboardService {
 
         long completedLessons = progressRepository.countCompletedByUserId(user.getId());
 
+        List<DashboardResponse.LevelProgress> levelProgress = buildAllLevelProgress(user.getId());
+
+        String currentLevel = levelProgress.stream()
+                .filter(lp -> lp.unlocked() && lp.progressPercent() < 100 && lp.totalLessons() > 0)
+                .map(lp -> lp.code().name())
+                .findFirst()
+                .orElse(levelProgress.stream()
+                        .filter(DashboardResponse.LevelProgress::unlocked)
+                        .map(lp -> lp.code().name())
+                        .reduce((a, b) -> b)
+                        .orElse(user.getCurrentLevel()));
+
         DashboardResponse.UserStats userStats = new DashboardResponse.UserStats(
                 user.getName(),
-                user.getCurrentLevel(),
+                currentLevel,
                 user.getStreakDays(),
                 user.getTotalXp(),
                 completedLessons,
                 user.getDailyGoalMinutes()
         );
-
-        List<DashboardResponse.LevelProgress> levelProgress = buildAllLevelProgress(user.getId());
 
         List<DashboardResponse.SkillProgress> skills = List.of(
                 new DashboardResponse.SkillProgress("Reading", 0),

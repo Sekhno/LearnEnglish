@@ -1,0 +1,115 @@
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">EN</div>
+      <span>LearnEnglish</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-item" routerLink="/dashboard">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a class="nav-item" routerLink="/dashboard">
+        <span class="nav-icon">📖</span> Lessons
+      </a>
+      <a class="nav-item active" routerLink="/vocabulary">
+        <span class="nav-icon">📝</span> Vocabulary
+      </a>
+      <a class="nav-item" routerLink="/dashboard">
+        <span class="nav-icon">🔁</span> Reviews
+      </a>
+      <a class="nav-item" routerLink="/ai-practice">
+        <span class="nav-icon">🤖</span> AI Practice
+      </a>
+    </nav>
+
+    <button class="logout-btn" (click)="auth.logout()">
+      <span>⬅</span> Log out
+    </button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    @if (loading()) {
+      <div class="loading-state">
+        <div class="spinner-lg"></div>
+        <p>Loading vocabulary...</p>
+      </div>
+    }
+
+    @if (error()) {
+      <div class="error-state card">
+        <p>{{ error() }}</p>
+        <button class="btn btn-primary" (click)="ngOnInit()">Retry</button>
+      </div>
+    }
+
+    @if (!loading() && !error()) {
+      <header class="page-header">
+        <div>
+          <h1>Vocabulary</h1>
+          <p class="text-muted">Browse words by topic. Click any word to see examples.</p>
+        </div>
+      </header>
+
+      <!-- Category Tabs -->
+      <div class="category-tabs">
+        @for (cat of categories(); track cat.id) {
+          <button
+            class="cat-tab"
+            [class.active]="activeCategoryId() === cat.id"
+            (click)="selectCategory(cat.id)"
+          >
+            <span class="cat-icon">{{ cat.icon }}</span>
+            <span class="cat-title">{{ cat.title }}</span>
+            <span class="cat-count">{{ totalWords(cat) }}</span>
+          </button>
+        }
+      </div>
+
+      <!-- Active Category Content -->
+      @if (activeCategory(); as cat) {
+        @for (sub of cat.subcategories; track sub.title) {
+          <section class="subcategory-section card">
+            <h2 class="sub-title">{{ sub.title }}</h2>
+            <div class="word-grid">
+              @for (entry of sub.entries; track entry.id) {
+                <div
+                  class="word-card"
+                  [class.expanded]="expandedEntry() === entry.id"
+                  (click)="toggleEntry(entry.id)"
+                >
+                  <div class="word-row">
+                    <div class="word-main">
+                      <span class="word-text">{{ entry.word }}</span>
+                      @if (entry.ipa) {
+                        <span class="word-ipa">/{{ entry.ipa }}/</span>
+                      }
+                    </div>
+                    <div class="word-actions">
+                      <span class="word-translation">{{ entry.translation }}</span>
+                      <app-tts-button [text]="entry.word" />
+                    </div>
+                  </div>
+
+                  @if (expandedEntry() === entry.id && entry.examples.length) {
+                    <div class="examples-panel">
+                      @for (ex of entry.examples; track ex) {
+                        <div class="example-row">
+                          <span class="example-bullet">•</span>
+                          <span class="example-text">{{ ex }}</span>
+                          <app-tts-button [text]="ex" />
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          </section>
+        }
+      }
+    }
+  </main>
+</div>

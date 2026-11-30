@@ -22,6 +22,11 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
   {
+    path: 'vocabulary',
+    loadComponent: () => import('./features/vocabulary/vocabulary.component').then(m => m.VocabularyComponent),
+    canActivate: [authGuard]
+  },
+  {
     path: 'ai-practice',
     loadComponent: () => import('./features/ai-practice/ai-practice.component').then(m => m.AiPracticeComponent),
     canActivate: [authGuard]
