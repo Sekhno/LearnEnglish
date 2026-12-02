@@ -29,7 +29,7 @@ public class LessonService {
         String levelCode = lesson.getTopic().getModule().getCourse().getLevel().getCode().name();
 
         List<LessonResponse.TheoryBlockDto> theory = lesson.getTheoryBlocks().stream()
-                .map(tb -> new LessonResponse.TheoryBlockDto(tb.getId(), tb.getContent(), tb.getOrderIndex()))
+                .map(tb -> new LessonResponse.TheoryBlockDto(tb.getId(), tb.getContent(), tb.getContentRu(), tb.getOrderIndex()))
                 .toList();
 
         List<LessonResponse.ExampleDto> examples = lesson.getExamples().stream()

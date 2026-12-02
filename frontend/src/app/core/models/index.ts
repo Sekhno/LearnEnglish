@@ -73,6 +73,7 @@ export interface LessonResponse {
 export interface TheoryBlock {
   id: number;
   content: string;
+  contentRu: string | null;
   orderIndex: number;
 }
 

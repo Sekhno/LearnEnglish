@@ -1,5 +1,6 @@
-<div class="theory-content">
-  @for (block of allParsed(); track $index) {
+<!-- Reusable template for rendering a list of ParsedBlocks -->
+<ng-template #blocksTpl let-blocks>
+  @for (block of blocks; track $index) {
     @switch (block.kind) {
 
       @case ('heading') {
@@ -145,5 +146,21 @@
 
       @default { }
     }
+  }
+</ng-template>
+
+<!-- Main render: iterate over per-block data -->
+<div class="theory-content">
+  @for (bd of parsedBlocks(); track $index) {
+    <div class="theory-block">
+      <ng-container [ngTemplateOutlet]="blocksTpl" [ngTemplateOutletContext]="{ $implicit: bd.parsed }" />
+
+      @if (bd.parsedRu) {
+        <div class="theory-block-ru">
+          <div class="ru-label">Пояснение на русском</div>
+          <ng-container [ngTemplateOutlet]="blocksTpl" [ngTemplateOutletContext]="{ $implicit: bd.parsedRu }" />
+        </div>
+      }
+    </div>
   }
 </div>

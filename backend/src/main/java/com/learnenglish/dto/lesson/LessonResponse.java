@@ -15,7 +15,7 @@ public record LessonResponse(
         List<ExerciseDto> exercises,
         List<VocabDto> vocabulary
 ) {
-    public record TheoryBlockDto(Long id, String content, int orderIndex) {}
+    public record TheoryBlockDto(Long id, String content, String contentRu, int orderIndex) {}
 
     public record ExampleDto(Long id, String englishText, String translation, String audioUrl, int orderIndex) {}
 
