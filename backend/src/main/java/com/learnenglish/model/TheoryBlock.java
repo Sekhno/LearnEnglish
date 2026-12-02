@@ -19,6 +19,9 @@ public class TheoryBlock {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
 
+    @Column(name = "content_ru", columnDefinition = "TEXT")
+    private String contentRu;
+
     @Column(name = "order_index", nullable = false)
     private Integer orderIndex;
 }

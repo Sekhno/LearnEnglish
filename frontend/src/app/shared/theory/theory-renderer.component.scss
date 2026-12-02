@@ -1,7 +1,7 @@
 .theory-content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
 }
 
 /* ===== Headings ===== */
@@ -269,6 +269,90 @@
       color: var(--text-secondary);
       margin-top: 3px;
     }
+  }
+}
+
+/* ===== Per-block wrapper ===== */
+.theory-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ===== Russian translation section ===== */
+.theory-block-ru {
+  margin-top: 0;
+  padding: 12px 14px;
+  background: var(--bg-page);
+  border-left: 2px solid var(--border);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  opacity: 0.75;
+
+  .ru-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+  }
+
+  .th-h1, .th-h2, .th-h3 {
+    font-size: 13px;
+    color: var(--text-secondary);
+    border-bottom: none;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .th-para {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+
+    strong { font-weight: 600; }
+    em { color: var(--text-secondary); }
+  }
+
+  .th-list li {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .th-table {
+    font-size: 12px;
+
+    th {
+      font-size: 11px;
+    }
+  }
+
+  .th-rule {
+    padding: 10px 14px;
+
+    p { font-size: 13px; }
+  }
+
+  .th-tip, .th-warning {
+    padding: 10px 12px;
+
+    p { font-size: 13px; }
+  }
+
+  .th-code {
+    font-size: 12px;
   }
 }
 
